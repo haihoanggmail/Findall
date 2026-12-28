@@ -1,0 +1,43 @@
+{
+  "productName": "FindAll",
+  "version": "0.7.0",
+  "identifier": "vn.findall.desktop",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "FindAll",
+        "visible": false,
+        "width": 1200,
+        "height": 760
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src ipc: http://ipc.localhost"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "resources": { "../ocr/": "ocr/" },
+    "targets": [
+      "nsis"
+    ],
+    "icon": [
+      "../logo.ico",
+      "icons/icon.png"
+    ],
+    "windows": {
+      "webviewInstallMode": {
+        "type": "offlineInstaller"
+      },
+      "nsis": {
+        "installerIcon": "../logo.ico"
+      }
+    }
+  }
+}

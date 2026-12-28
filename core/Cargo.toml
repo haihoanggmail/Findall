@@ -1,0 +1,17 @@
+[package]
+name="findall-core"
+version="0.7.0"
+edition="2021"
+[dependencies]
+rusqlite={version="0.32",features=["bundled"]}
+unicode-normalization="0.1"
+walkdir="2"
+zip={version="2",default-features=false,features=["deflate"]}
+calamine={version="0.30",features=["dates"]}
+chrono="0.4"
+pdf-extract="0.9"
+strsim="0.11"
+cfb="0.10"
+libloading="0.8"
+image={version="0.25",default-features=false,features=["jpeg","png","tiff","bmp","webp","pnm"]}
+serde={version="1",features=["derive"]}
